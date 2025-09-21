@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunci Jawaban - Quiz Mawas Diri</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/answer-key.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo-container">
+            <img src="images/logo-uh.png" alt="Logo Ulangan Harian">
+        </div>
+        <button class="close-btn" onclick="window.close()">✕ Tutup</button>
+    </div>
+
+
+
+    <div class="answer-key-container">
+        <div class="answer-section type-a">
+            <h2>Kunci Jawaban Type A</h2>
+            <div class="answer-grid" id="answer-grid-a">
+                <!-- Answer keys will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="answer-section type-b">
+            <h2>Kunci Jawaban Type B</h2>
+            <div class="answer-grid" id="answer-grid-b">
+                <!-- Answer keys will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="copyright-footer">
+        <p>© 2024 Copyright <span class="developer">Rizal</span> - Magang <span class="school">SMPi Nailul Falah</span></p>
+    </footer>
+
+    <!-- External Database Files -->
+    <script src="database/questionsTypeA.js"></script>
+    <script src="database/questionsTypeB.js"></script>
+
+    <script>
+        // Load questions from external database
+        const typeAQuestions = window.questionsTypeA || [];
+        const typeBQuestions = window.questionsTypeB || [];
+
+        function populateAnswerKeys() {
+            // Populate Type A answers with vertical ordering (5 down, 4 across)
+            const gridA = document.getElementById('answer-grid-a');
+            
+            gridA.innerHTML = '';
+            
+            // Create the exact pattern: 5 down, 4 across
+            const columnsCount = 4;
+            const rowsCount = 5;
+            
+            // Create grid positions array to maintain order
+            const gridPositions = [];
+            for (let row = 0; row < rowsCount; row++) {
+                for (let col = 0; col < columnsCount; col++) {
+                    const questionIndex = col * rowsCount + row; // This creates the vertical pattern
+                    if (questionIndex < typeAQuestions.length) {
+                        gridPositions.push({
+                            question: typeAQuestions[questionIndex],
+                            number: questionIndex + 1,
+                            gridPosition: row * columnsCount + col
+                        });
+                    }
+                }
+            }
+            
+            // Sort by grid position to maintain proper display order
+            gridPositions.sort((a, b) => a.gridPosition - b.gridPosition);
+            
+            gridPositions.forEach((item) => {
+                const answerItem = document.createElement('div');
+                answerItem.className = 'answer-item';
+                answerItem.innerHTML = `
+                    <span class="question-number">${item.number}</span>
+                    <span class="answer-letter">${item.question.correctAnswer}</span>
+                `;
+                
+                // Add click functionality to highlight the answer
+                answerItem.onclick = () => {
+                    // Remove highlight from other items
+                    gridA.querySelectorAll('.answer-item').forEach(item => {
+                        item.style.background = '';
+                        item.style.transform = '';
+                    });
+                    
+                    // Highlight clicked item
+                    answerItem.style.background = '#e3f2fd';
+                    answerItem.style.transform = 'scale(1.1)';
+                    
+                    // Remove highlight after 2 seconds
+                    setTimeout(() => {
+                        answerItem.style.background = '';
+                        answerItem.style.transform = '';
+                    }, 2000);
+                };
+                
+                gridA.appendChild(answerItem);
+            });
+
+            // Populate Type B answers with same pattern
+            const gridB = document.getElementById('answer-grid-b');
+            
+            gridB.innerHTML = '';
+            
+            const gridPositionsB = [];
+            for (let row = 0; row < rowsCount; row++) {
+                for (let col = 0; col < columnsCount; col++) {
+                    const questionIndex = col * rowsCount + row;
+                    if (questionIndex < typeBQuestions.length) {
+                        gridPositionsB.push({
+                            question: typeBQuestions[questionIndex],
+                            number: questionIndex + 1,
+                            gridPosition: row * columnsCount + col
+                        });
+                    }
+                }
+            }
+            
+            gridPositionsB.sort((a, b) => a.gridPosition - b.gridPosition);
+            
+            gridPositionsB.forEach((item) => {
+                const answerItem = document.createElement('div');
+                answerItem.className = 'answer-item';
+                answerItem.innerHTML = `
+                    <span class="question-number">${item.number}</span>
+                    <span class="answer-letter">${item.question.correctAnswer}</span>
+                `;
+                
+                // Add click functionality to highlight the answer
+                answerItem.onclick = () => {
+                    // Remove highlight from other items
+                    gridB.querySelectorAll('.answer-item').forEach(item => {
+                        item.style.background = '';
+                        item.style.transform = '';
+                    });
+                    
+                    // Highlight clicked item
+                    answerItem.style.background = '#ffebee';
+                    answerItem.style.transform = 'scale(1.1)';
+                    
+                    // Remove highlight after 2 seconds
+                    setTimeout(() => {
+                        answerItem.style.background = '';
+                        answerItem.style.transform = '';
+                    }, 2000);
+                };
+                
+                gridB.appendChild(answerItem);
+            });
+        }
+
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // ESC key to close
+            if (event.key === 'Escape') {
+                window.close();
+            }
+            
+            // Ctrl+P to print
+            if (event.ctrlKey && event.key === 'p') {
+                event.preventDefault();
+                window.print();
+            }
+        });
+
+        // Initialize when page loads
+        window.onload = function() {
+            populateAnswerKeys();
+            
+            // Check if questions loaded successfully
+            if (typeAQuestions.length === 0 || typeBQuestions.length === 0) {
+                alert('Error: Tidak dapat memuat database soal. Pastikan file database tersedia.');
+            }
+        };
+
+        // Auto-close if parent window closes
+        setInterval(() => {
+            if (window.opener && window.opener.closed) {
+                window.close();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

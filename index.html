@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Mawas Diri untuk Hari Kiamat</title>
+    <style>
+        /* Poppins Font Face Declarations */
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+            font-weight: 600;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Light.ttf') format('truetype');
+            font-weight: 300;
+            font-style: normal;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B5FBF 0%, #5C6BC0 100%);
+            min-height: 100vh;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .app-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container img {
+            height: 100px;
+            width: auto;
+        }
+
+        .school-name {
+            color: white;
+            font-size: 1.2em;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .control-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: visible;
+        }
+
+        .info-panel {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .control-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: white;
+            position: relative;
+        }
+
+        .control-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .zoom-icon {
+            background: #2c3e50;
+        }
+
+        .type-a-icon {
+            background: #3498db;
+        }
+
+        .type-b-icon {
+            background: #e74c3c;
+        }
+
+        .both-icon {
+            background: #27ae60;
+        }
+
+        .fullscreen-icon {
+            background: #8e44ad;
+        }
+
+        .control-icon.active {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .info-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .version-icon {
+            background: #9b59b6;
+        }
+
+        .start-icon {
+            background: #e67e22;
+        }
+
+        .zoom-slider-container {
+            position: absolute;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            min-width: 220px;
+            white-space: nowrap;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .zoom-slider-container.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-50%);
+        }
+
+        .zoom-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .zoom-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #2c3e50;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .zoom-value {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .main-content {
+            width: 100%;
+            position: relative;
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            margin: 0 auto;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .quiz-container.both {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1100px;
+        }
+
+        .quiz-container.typeA,
+        .quiz-container.typeB {
+            max-width: 600px;
+        }
+
+        .quiz-section {
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .quiz-section h2 {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .type-a h2 {
+            color: #3498db;
+        }
+
+        .type-b h2 {
+            color: #e74c3c;
+        }
+
+        .question-content h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .options {
+            margin-bottom: 25px;
+        }
+
+        .option {
+            display: block;
+            background: #f8f9fa;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option.correct-answer {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        .option-letter {
+            font-weight: bold;
+            margin-right: 8px;
+            color: #007bff;
+        }
+
+        .option span {
+            font-weight: 500;
+        }
+
+        .answer-indicator {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .navigation-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: white;
+            z-index: 10;
+            border: none;
+        }
+
+        .navigation-arrows:hover:not(:disabled) {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .navigation-arrows:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+        }
+
+        .nav-prev {
+            left: -80px;
+            background: #f39c12;
+        }
+
+        .nav-next {
+            right: -80px;
+            background: #f39c12;
+        }
+
+        .answer-key-panel {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .answer-key-panel.hidden {
+            display: none;
+        }
+
+        .answer-key-panel h4 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .answer-key-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .answer-key-item {
+            background: #007bff;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .answer-key-item.current {
+            background: #28a745;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+        }
+
+        .bottom-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        .answer-key-toggle {
+            background: #f39c12;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .answer-key-toggle:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fullscreen-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #f8f9fa;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .fullscreen-content {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .fullscreen-display-toggle {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .fullscreen-display-toggle.hidden-controls {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .fullscreen-display-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-display-btn.active {
+            background: #007bff;
+        }
+
+        .fullscreen-display-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .fullscreen-dual-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .fullscreen-single-content {
+            margin-bottom: 40px;
+        }
+
+        .fullscreen-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .fullscreen-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .fullscreen-section.type-a {
+            border-left: 5px solid #3498db;
+        }
+
+        .fullscreen-section.type-b {
+            border-left: 5px solid #e74c3c;
+        }
+
+        .fullscreen-question {
+            font-size: 1.4em;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .fullscreen-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .fullscreen-option {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            font-size: 1.1em;
+            text-align: left;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .fullscreen-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: #e9ecef;
+        }
+
+        .fullscreen-option.selected {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .fullscreen-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .fullscreen-exit {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-exit:hover {
+            background: #c82333;
+        }
+
+        .fullscreen-navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .fullscreen-navigation.hidden-controls {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .fullscreen-nav-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-nav-btn:hover:not(:disabled) {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .fullscreen-nav-btn:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-container.both {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .control-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .control-panel {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .info-panel {
+                gap: 10px;
+                padding: 12px 15px;
+            }
+            
+            .control-icon,
+            .info-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1em;
+            }
+            
+            .navigation-arrows {
+                display: none;
+            }
+            
+            .quiz-container {
+                padding: 20px;
+            }
+            
+            .mouse-popup {
+                width: 80vw;
+                height: 60vh;
+                max-width: 300px;
+                max-height: 300px;
+            }
+            
+            .mouse-popup img {
+                max-width: 90%;
+                max-height: 90%;
+            }
+        }
+        
+        /* Mouse Popup Styles */
+        .mouse-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10000;
+            background: transparent;
+            border: none;
+            display: none;
+            width: 4000px;
+            height: 4000px;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+        
+        .mouse-popup.show {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mouse-popup img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+        
+        .mouse-popup-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .mouse-popup-close:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+        
+        .mouse-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200vw;
+            height: 200vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: none;
+        }
+        
+        .mouse-popup-overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <div class="logo-container">
+                <img src="images/logo-uh.png" alt="Logo Ulangan Harian">
+            </div>
+            <p class="school-name">SMPI Nailul Falah - Blimbing</p>
+        </header>
+
+        <div class="control-container">
+            <div class="control-panel">
+                <div class="control-icon zoom-icon" onclick="toggleZoomSlider()">
+                    🔍
+                    <div class="zoom-slider-container" id="zoom-slider-container">
+                        <input type="range" class="zoom-slider" id="zoom-slider" min="12" max="28" value="16" oninput="updateZoom(this.value)">
+                        <div class="zoom-value" id="zoom-value">16px</div>
+                    </div>
+                </div>
+                <div class="control-icon type-a-icon" id="type-a-btn" onclick="setDisplayMode('typeA')">A</div>
+                <div class="control-icon type-b-icon" id="type-b-btn" onclick="setDisplayMode('typeB')">B</div>
+                <div class="control-icon both-icon active" id="both-btn" onclick="setDisplayMode('both')">AB</div>
+                <div class="control-icon fullscreen-icon" onclick="toggleFullscreenMode()">⛶</div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-icon version-icon" onclick="window.open('detail-versi.html', '_blank')">
+                    📋
+                </div>
+                <div class="info-icon start-icon" onclick="showMousePopup()">
+                    🚀
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="quiz-container" class="quiz-container both">
+                <div id="quiz-section-a" class="quiz-section type-a">
+                    <h2>Soal Type A</h2>
+                    <div class="question-content">
+                        <h3 id="question-text-a">Loading...</h3>
+                        <div id="options-a" class="options">
+                            <!-- Options will be populated by JavaScript -->
+                        </div>
+                        <!-- Answer key panel for Type A - Hidden by default -->
+                        <div id="answer-key-a" class="answer-key-panel hidden">
+                            <h4>Kunci Jawaban Type A:</h4>
+                            <div id="answer-key-list-a" class="answer-key-list">
+                                <!-- Answer keys will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-section-b" class="quiz-section type-b">
+                    <h2>Soal Type B</h2>
+                    <div class="question-content">
+                        <h3 id="question-text-b">Loading...</h3>
+                        <div id="options-b" class="options">
+                            <!-- Options will be populated by JavaScript -->
+                        </div>
+                        <!-- Answer key panel for Type B - Hidden by default -->
+                        <div id="answer-key-b" class="answer-key-panel hidden">
+                            <h4>Kunci Jawaban Type B:</h4>
+                            <div id="answer-key-list-b" class="answer-key-list">
+                                <!-- Answer keys will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="navigation-arrows nav-prev" id="nav-prev" onclick="navigatePrev()" disabled>←</button>
+                <button class="navigation-arrows nav-next" id="nav-next" onclick="navigateNext()">→</button>
+            </div>
+        </div>
+
+        <div class="bottom-controls">
+            <button onclick="openAnswerKeyDisplay()" id="answer-key-toggle-btn" class="answer-key-toggle">
+                🗝️ Kunci Jawaban
+            </button>
+        </div>
+    </div>
+
+    <!-- Fullscreen Mode -->
+    <div id="fullscreen-mode" class="fullscreen-mode">
+        <button class="fullscreen-exit" onclick="exitFullscreenMode()">✕ Keluar</button>
+        
+        <div class="fullscreen-display-toggle">
+            <button class="fullscreen-display-btn active" data-mode="both" onclick="setFullscreenDisplayMode('both')">Kedua Type</button>
+            <button class="fullscreen-display-btn" data-mode="A" onclick="setFullscreenDisplayMode('A')">Type A</button>
+            <button class="fullscreen-display-btn" data-mode="B" onclick="setFullscreenDisplayMode('B')">Type B</button>
+        </div>
+        
+        <div class="fullscreen-content" id="fullscreen-content">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+        
+        <div class="fullscreen-navigation">
+            <button class="fullscreen-nav-btn" id="fullscreen-prev-btn" onclick="fullscreenPrev()" disabled>← Sebelumnya</button>
+            <button class="fullscreen-nav-btn" id="fullscreen-next-btn" onclick="fullscreenNext()">Selanjutnya →</button>
+        </div>
+    </div>
+
+    <!-- Mouse Popup -->
+    <div class="mouse-popup-overlay" id="mouse-popup-overlay" onclick="hideMousePopup()"></div>
+    <div class="mouse-popup" id="mouse-popup">
+        <button class="mouse-popup-close" onclick="hideMousePopup()">✕</button>
+        <img src="images/icon-tikus.png" alt="Mouse Icon" onerror="this.style.display='none'; console.error('Image not found: images/icon-tikus.png');">
+    </div>
+
+    <!-- External Database Files -->
+    <script src="database/questionsTypeA.js"></script>
+    <script src="database/questionsTypeB.js"></script>
+
+    <script>
+        // Database-like structure for questions (now loaded from external files)
+        // Questions are loaded from separate database files for easy customization
+        const questionDatabase = {
+            typeA: window.questionsTypeA || [],
+            typeB: window.questionsTypeB || []
+        };
+
+        // Create Type A and Type B questions from external database
+        const typeAQuestions = questionDatabase.typeA;
+        const typeBQuestions = questionDatabase.typeB;
+        
+        // Debug: Check if questions loaded properly
+        console.log('Type A Questions:', typeAQuestions.length, 'questions loaded');
+        console.log('Type B Questions:', typeBQuestions.length, 'questions loaded');
+        
+        // Ensure we have questions before proceeding
+        if (typeAQuestions.length === 0 || typeBQuestions.length === 0) {
+            console.error('Database loading issue - questions not found');
+            console.log('window.questionsTypeA:', window.questionsTypeA);
+            console.log('window.questionsTypeB:', window.questionsTypeB);
+        }
+
+        // State management
+        let currentQuestionA = 0;
+        let currentQuestionB = 0;
+        let answersA = {};
+        let answersB = {};
+        let showAnswerKey = false;
+        let showAnswerKeyInOptions = false;
+        let fontSize = 16;
+        let isFullscreenMode = false;
+        let zoomSliderVisible = false;
+        let currentDisplayMode = 'both';
+        
+        // Fullscreen mode variables
+        let fullscreenCurrentType = 'both';
+        let fullscreenCurrentQuestion = 0;
+        let fullscreenQuestions = [];
+        let fullscreenAnswers = {};
+        let fullscreenHideTimer = null;
+        let fullscreenControlsVisible = true;
+        
+        // Settings management
+        const SETTINGS_KEY = 'quiz-settings';
+        let settings = {
+            fontSize: 16,
+            displayMode: 'both',
+            showAnswerKey: false, // Always false - only accessible via dedicated button
+            currentQuestionA: 0,
+            currentQuestionB: 0
+        };
+        
+        // Answer key (correct answers for each question) - now integrated in question objects
+        const answerKeyDatabase = {
+            typeA: {},
+            typeB: {}
+        };
+        
+        // Build answer key database from question objects for compatibility
+        if (typeAQuestions && typeAQuestions.length > 0) {
+            typeAQuestions.forEach(question => {
+                if (question && question.id && question.correctAnswer) {
+                    answerKeyDatabase.typeA[question.id] = question.correctAnswer;
+                }
+            });
+            console.log('Answer keys for Type A:', Object.keys(answerKeyDatabase.typeA).length, 'keys created');
+        }
+        
+        if (typeBQuestions && typeBQuestions.length > 0) {
+            typeBQuestions.forEach(question => {
+                if (question && question.id && question.correctAnswer) {
+                    answerKeyDatabase.typeB[question.id] = question.correctAnswer;
+                }
+            });
+            console.log('Answer keys for Type B:', Object.keys(answerKeyDatabase.typeB).length, 'keys created');
+        }
+
+        // New UI Functions
+        function toggleZoomSlider() {
+            const container = document.getElementById('zoom-slider-container');
+            zoomSliderVisible = !zoomSliderVisible;
+            
+            if (zoomSliderVisible) {
+                container.classList.add('show');
+            } else {
+                container.classList.remove('show');
+            }
+        }
+
+        function updateZoom(value) {
+            fontSize = parseInt(value);
+            document.getElementById('zoom-value').textContent = value + 'px';
+            applyFontSizeToContent();
+            saveSettings();
+        }
+
+        function setDisplayMode(mode) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.control-icon').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to selected button
+            const targetBtn = mode === 'typeA' ? 'type-a-btn' : 
+                             mode === 'typeB' ? 'type-b-btn' : 'both-btn';
+            document.getElementById(targetBtn).classList.add('active');
+            
+            currentDisplayMode = mode;
+            changeDisplayMode(mode);
+        }
+
+        function navigatePrev() {
+            if (currentDisplayMode === 'both') {
+                prevBoth();
+            } else if (currentDisplayMode === 'typeA') {
+                prevQuestion('A');
+            } else {
+                prevQuestion('B');
+            }
+            updateNavigationArrows();
+        }
+
+        function navigateNext() {
+            if (currentDisplayMode === 'both') {
+                nextBoth();
+            } else if (currentDisplayMode === 'typeA') {
+                nextQuestion('A');
+            } else {
+                nextQuestion('B');
+            }
+            updateNavigationArrows();
+        }
+
+        // Apply font size only to content
+        function applyFontSizeToContent() {
+            const questionElements = document.querySelectorAll('#question-text-a, #question-text-b');
+            const optionElements = document.querySelectorAll('.option span, .option');
+            
+            questionElements.forEach(element => {
+                element.style.fontSize = fontSize + 'px';
+            });
+            
+            optionElements.forEach(element => {
+                element.style.fontSize = (fontSize * 0.9) + 'px';
+            });
+        }
+
+        // Initialize the quiz
+        function initQuiz() {
+            updateQuestion('A');
+            updateQuestion('B');
+            updateNavigationArrows();
+            // Apply saved font size on initialization
+            applyFontSizeToContent();
+        }
+
+        // Update question display
+        function updateQuestion(type) {
+            const questions = type === 'A' ? typeAQuestions : typeBQuestions;
+            const currentIndex = type === 'A' ? currentQuestionA : currentQuestionB;
+            const answers = type === 'A' ? answersA : answersB;
+            const answerKey = type === 'A' ? answerKeyDatabase.typeA : answerKeyDatabase.typeB;
+            
+            // Check if questions are loaded
+            if (!questions || questions.length === 0) {
+                console.error(`No questions loaded for Type ${type}`);
+                document.getElementById(`question-text-${type.toLowerCase()}`).textContent = `Error: No questions loaded for Type ${type}`;
+                return;
+            }
+            
+            // Check if current index is valid
+            if (currentIndex >= questions.length) {
+                console.error(`Invalid question index ${currentIndex} for Type ${type}`);
+                return;
+            }
+            
+            const question = questions[currentIndex];
+            
+            if (!question) {
+                console.error(`Question not found at index ${currentIndex} for Type ${type}`);
+                return;
+            }
+            
+            // Update question text
+            document.getElementById(`question-text-${type.toLowerCase()}`).textContent = question.question;
+            
+            // Update options
+            const optionsContainer = document.getElementById(`options-${type.toLowerCase()}`);
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const isSelected = answers[question.id] === option;
+                const optionLetter = String.fromCharCode(65 + index); // A, B, C, D, E
+                const isCorrect = false; // Answer key highlighting disabled
+                
+                const optionElement = document.createElement('label');
+                optionElement.className = `option ${isSelected ? 'selected' : ''} ${isCorrect ? 'correct-answer' : ''}`;
+                optionElement.innerHTML = `
+                    <input type="radio" name="question_${type}_${question.id}" value="${option}" 
+                           ${isSelected ? 'checked' : ''} onchange="handleAnswer('${type}', ${question.id}, '${option}')">
+                    <span class="option-letter">${optionLetter}.</span>
+                    <span>${option}</span>
+                    ${isCorrect ? '<span class="answer-indicator"> ✓</span>' : ''}
+                `;
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Answer key panels disabled - only show via dedicated button
+            
+            // Apply current font size to new content
+            applyFontSizeToContent();
+            
+            // Update navigation buttons
+            updateNavigationArrows();
+        }
+
+        // Handle answer selection
+        function handleAnswer(type, questionId, answer) {
+            if (type === 'A') {
+                answersA[questionId] = answer;
+            } else {
+                answersB[questionId] = answer;
+            }
+            
+            // Update the visual selection
+            const optionsContainer = document.getElementById(`options-${type.toLowerCase()}`);
+            const options = optionsContainer.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('selected');
+                if (option.querySelector('input').value === answer) {
+                    option.classList.add('selected');
+                }
+            });
+        }
+
+        // Navigation functions
+        function nextQuestion(type) {
+            if (type === 'A' && currentQuestionA < typeAQuestions.length - 1) {
+                currentQuestionA++;
+                updateQuestion('A');
+                saveSettings();
+            } else if (type === 'B' && currentQuestionB < typeBQuestions.length - 1) {
+                currentQuestionB++;
+                updateQuestion('B');
+                saveSettings();
+            }
+            updateNavigationArrows();
+            // Ensure font size persists after navigation
+            applyFontSizeToContent();
+        }
+
+        function prevQuestion(type) {
+            if (type === 'A' && currentQuestionA > 0) {
+                currentQuestionA--;
+                updateQuestion('A');
+                saveSettings();
+            } else if (type === 'B' && currentQuestionB > 0) {
+                currentQuestionB--;
+                updateQuestion('B');
+                saveSettings();
+            }
+            updateNavigationArrows();
+            // Ensure font size persists after navigation
+            applyFontSizeToContent();
+        }
+
+        // Unified navigation for both mode
+        function nextBoth() {
+            let moved = false;
+            if (currentQuestionA < typeAQuestions.length - 1) {
+                currentQuestionA++;
+                updateQuestion('A');
+                moved = true;
+            }
+            if (currentQuestionB < typeBQuestions.length - 1) {
+                currentQuestionB++;
+                updateQuestion('B');
+                moved = true;
+            }
+            if (moved) {
+                saveSettings();
+            }
+            updateNavigationArrows();
+            // Ensure font size persists after navigation
+            applyFontSizeToContent();
+        }
+
+        function prevBoth() {
+            let moved = false;
+            if (currentQuestionA > 0) {
+                currentQuestionA--;
+                updateQuestion('A');
+                moved = true;
+            }
+            if (currentQuestionB > 0) {
+                currentQuestionB--;
+                updateQuestion('B');
+                moved = true;
+            }
+            if (moved) {
+                saveSettings();
+            }
+            updateNavigationArrows();
+            // Ensure font size persists after navigation
+            applyFontSizeToContent();
+        }
+
+        // Update navigation arrows
+        function updateNavigationArrows() {
+            const prevBtn = document.getElementById('nav-prev');
+            const nextBtn = document.getElementById('nav-next');
+            
+            if (currentDisplayMode === 'both') {
+                const canMovePrev = currentQuestionA > 0 || currentQuestionB > 0;
+                const canMoveNext = currentQuestionA < typeAQuestions.length - 1 || currentQuestionB < typeBQuestions.length - 1;
+                
+                prevBtn.disabled = !canMovePrev;
+                nextBtn.disabled = !canMoveNext;
+            } else {
+                const type = currentDisplayMode === 'typeA' ? 'A' : 'B';
+                const currentIndex = type === 'A' ? currentQuestionA : currentQuestionB;
+                const maxIndex = type === 'A' ? typeAQuestions.length - 1 : typeBQuestions.length - 1;
+                
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = currentIndex === maxIndex;
+            }
+        }
+
+        // Display answer key panel for all questions
+        function displayAnswerKeyPanel(type) {
+            const answerKey = type === 'A' ? answerKeyDatabase.typeA : answerKeyDatabase.typeB;
+            const questions = type === 'A' ? typeAQuestions : typeBQuestions;
+            const currentIndex = type === 'A' ? currentQuestionA : currentQuestionB;
+            const answerKeyList = document.getElementById(`answer-key-list-${type.toLowerCase()}`);
+            
+            answerKeyList.innerHTML = '';
+            
+            // Display all answer keys
+            questions.forEach((question, index) => {
+                const answerKeyItem = document.createElement('div');
+                answerKeyItem.className = `answer-key-item ${index === currentIndex ? 'current' : ''}`;
+                answerKeyItem.textContent = `${index + 1}. ${answerKey[question.id]}`;
+                answerKeyList.appendChild(answerKeyItem);
+            });
+        }
+
+        // Answer key visibility toggle disabled - only dedicated button display available
+        function toggleAnswerKeyVisibility() {
+            // Function disabled - answer keys only available via dedicated button
+            console.log('Answer key visibility toggle disabled - use dedicated button instead');
+        }
+
+        // Open answer key display in new window
+        function openAnswerKeyDisplay() {
+            const answerKeyWindow = window.open(
+                'display-kunci-jawaban.html',
+                'answerKeyWindow',
+                'width=1200,height=800,scrollbars=yes,resizable=yes,menubar=no,toolbar=no,location=no,status=no'
+            );
+            
+            if (!answerKeyWindow) {
+                alert('Pop-up diblokir! Silakan izinkan pop-up untuk membuka tampilan kunci jawaban.');
+            } else {
+                // Focus on the new window
+                answerKeyWindow.focus();
+            }
+        }
+
+        // Display mode change
+        function changeDisplayMode(mode) {
+            const container = document.getElementById('quiz-container');
+            const sectionA = document.getElementById('quiz-section-a');
+            const sectionB = document.getElementById('quiz-section-b');
+            
+            container.className = `quiz-container ${mode}`;
+            
+            switch(mode) {
+                case 'typeA':
+                    sectionA.classList.remove('hidden');
+                    sectionB.classList.add('hidden');
+                    break;
+                case 'typeB':
+                    sectionA.classList.add('hidden');
+                    sectionB.classList.remove('hidden');
+                    break;
+                case 'both':
+                    sectionA.classList.remove('hidden');
+                    sectionB.classList.remove('hidden');
+                    break;
+            }
+            
+            updateNavigationArrows();
+            saveSettings();
+        }
+
+        // Settings management functions
+        function loadSettings() {
+            const savedSettings = localStorage.getItem(SETTINGS_KEY);
+            if (savedSettings) {
+                settings = { ...settings, ...JSON.parse(savedSettings) };
+            }
+            
+            fontSize = settings.fontSize;
+            currentQuestionA = settings.currentQuestionA;
+            currentQuestionB = settings.currentQuestionB;
+            
+            // Force answer keys to be hidden - only accessible via dedicated button
+            showAnswerKey = false;
+            showAnswerKeyInOptions = false;
+            
+            document.getElementById('zoom-slider').value = fontSize;
+            document.getElementById('zoom-value').textContent = fontSize + 'px';
+            
+            setDisplayMode(settings.displayMode);
+            
+            // Ensure answer key panels remain hidden
+            const answerKeyPanelA = document.getElementById('answer-key-a');
+            const answerKeyPanelB = document.getElementById('answer-key-b');
+            answerKeyPanelA.classList.add('hidden');
+            answerKeyPanelB.classList.add('hidden');
+            
+            // Apply loaded font size immediately
+            setTimeout(() => {
+                applyFontSizeToContent();
+            }, 100);
+        }
+        
+        function saveSettings() {
+            settings.fontSize = fontSize;
+            settings.displayMode = currentDisplayMode;
+            // showAnswerKey always false - only accessible via dedicated button
+            settings.showAnswerKey = false;
+            settings.currentQuestionA = currentQuestionA;
+            settings.currentQuestionB = currentQuestionB;
+            
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        }
+        
+        // Font size control
+        function changeFontSize(change) {
+            fontSize += change;
+            if (fontSize < 12) fontSize = 12;
+            if (fontSize > 28) fontSize = 28;
+            
+            document.getElementById('font-size-display').textContent = fontSize + 'px';
+            
+            // Apply font size only to question and answer content, not the entire interface
+            applyFontSizeToContent();
+            
+            // Save settings when font size changes
+            saveSettings();
+        }
+        
+        function applyFontSizeToContent() {
+            // Apply to normal mode questions and options
+            const questionElements = document.querySelectorAll('#question-text-a, #question-text-b');
+            const optionElements = document.querySelectorAll('.option span, .option');
+            
+            questionElements.forEach(element => {
+                element.style.fontSize = fontSize + 'px';
+            });
+            
+            optionElements.forEach(element => {
+                element.style.fontSize = (fontSize * 0.9) + 'px';
+            });
+            
+            // Apply to fullscreen mode if active
+            if (isFullscreenMode) {
+                const fullscreenQuestions = document.querySelectorAll('.fullscreen-question');
+                const fullscreenOptions = document.querySelectorAll('.fullscreen-option');
+                
+                fullscreenQuestions.forEach(element => {
+                    element.style.fontSize = fontSize + 'px';
+                });
+                
+                fullscreenOptions.forEach(element => {
+                    element.style.fontSize = (fontSize * 0.9) + 'px';
+                });
+            }
+        }
+
+        // Fullscreen mode functions
+        function toggleFullscreenMode() {
+            if (!isFullscreenMode) {
+                enterFullscreenMode();
+            } else {
+                exitFullscreenMode();
+            }
+        }
+
+        function enterFullscreenMode() {
+            isFullscreenMode = true;
+            
+            // Determine which questions to show based on current display mode
+            if (currentDisplayMode === 'typeA') {
+                fullscreenQuestions = typeAQuestions;
+                fullscreenCurrentType = 'A';
+                fullscreenCurrentQuestion = currentQuestionA;
+            } else if (currentDisplayMode === 'typeB') {
+                fullscreenQuestions = typeBQuestions;
+                fullscreenCurrentType = 'B';
+                fullscreenCurrentQuestion = currentQuestionB;
+            } else {
+                // For 'both' mode, we'll handle it differently in fullscreen
+                fullscreenCurrentType = 'both';
+                fullscreenCurrentQuestion = Math.max(currentQuestionA, currentQuestionB);
+            }
+            
+            const fullscreenMode = document.getElementById('fullscreen-mode');
+            fullscreenMode.style.display = 'flex';
+            
+            updateFullscreenQuestion();
+            
+            // Add keyboard event listeners
+            document.addEventListener('keydown', handleFullscreenKeyboard);
+            
+            // Initialize fullscreen controls auto-hide
+            initFullscreenControlsAutoHide();
+        }
+
+        function exitFullscreenMode() {
+            isFullscreenMode = false;
+            document.getElementById('fullscreen-mode').style.display = 'none';
+            
+            // Remove keyboard event listeners
+            document.removeEventListener('keydown', handleFullscreenKeyboard);
+            
+            // Clean up fullscreen controls auto-hide
+            cleanupFullscreenControlsAutoHide();
+        }
+
+        function handleFullscreenKeyboard(event) {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                fullscreenPrev();
+                // Don't show controls for arrow key navigation
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                fullscreenNext();
+                // Don't show controls for arrow key navigation
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                exitFullscreenMode();
+            } else {
+                // For any other key interaction, show controls
+                showFullscreenControls();
+            }
+        }
+
+        function updateFullscreenQuestion() {
+            if (fullscreenCurrentType === 'both') {
+                updateFullscreenBothTypes();
+            } else {
+                updateFullscreenSingleType();
+            }
+            
+            // Apply font size to content
+            applyFontSizeToContent();
+        }
+        
+        function updateFullscreenSingleType() {
+            const questions = fullscreenCurrentType === 'A' ? typeAQuestions : typeBQuestions;
+            const question = questions[fullscreenCurrentQuestion];
+            
+            document.getElementById('fullscreen-content').innerHTML = `
+                <div class="fullscreen-single-content">
+                    <div class="fullscreen-section type-${fullscreenCurrentType.toLowerCase()}">
+                        <h3>Type ${fullscreenCurrentType} - Question ${fullscreenCurrentQuestion + 1} of ${questions.length}</h3>
+                        <div class="fullscreen-question">${question.question}</div>
+                        <div class="fullscreen-options" id="fullscreen-options-single">
+                            <!-- Options will be populated -->
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const optionsContainer = document.getElementById('fullscreen-options-single');
+            question.options.forEach((option, index) => {
+                const questionKey = `${fullscreenCurrentType}_${question.id}`;
+                const isSelected = fullscreenAnswers[questionKey] === option;
+                const optionLetter = String.fromCharCode(65 + index);
+                
+                const optionElement = document.createElement('div');
+                optionElement.className = `fullscreen-option ${isSelected ? 'selected' : ''}`;
+                optionElement.innerHTML = `
+                    <span style="font-weight: bold; color: #007bff; margin-right: 10px;">${optionLetter}.</span>
+                    <span>${option}</span>
+                `;
+                
+                optionElement.onclick = () => {
+                    optionsContainer.querySelectorAll('.fullscreen-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    optionElement.classList.add('selected');
+                    fullscreenAnswers[questionKey] = option;
+                };
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateFullscreenNavigation();
+        }
+        
+        function updateFullscreenBothTypes() {
+            const questionA = typeAQuestions[currentQuestionA];
+            const questionB = typeBQuestions[currentQuestionB];
+            
+            document.getElementById('fullscreen-content').innerHTML = `
+                <div class="fullscreen-dual-content">
+                    <div class="fullscreen-section type-a">
+                        <h3>Type A - Question ${currentQuestionA + 1} of ${typeAQuestions.length}</h3>
+                        <div class="fullscreen-question">${questionA.question}</div>
+                        <div class="fullscreen-options" id="fullscreen-options-a">
+                            <!-- Options will be populated -->
+                        </div>
+                    </div>
+                    <div class="fullscreen-section type-b">
+                        <h3>Type B - Question ${currentQuestionB + 1} of ${typeBQuestions.length}</h3>
+                        <div class="fullscreen-question">${questionB.question}</div>
+                        <div class="fullscreen-options" id="fullscreen-options-b">
+                            <!-- Options will be populated -->
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Populate Type A options
+            const optionsContainerA = document.getElementById('fullscreen-options-a');
+            questionA.options.forEach((option, index) => {
+                const questionKey = `A_${questionA.id}`;
+                const isSelected = fullscreenAnswers[questionKey] === option;
+                const optionLetter = String.fromCharCode(65 + index);
+                
+                const optionElement = document.createElement('div');
+                optionElement.className = `fullscreen-option ${isSelected ? 'selected' : ''}`;
+                optionElement.innerHTML = `
+                    <span style="font-weight: bold; color: #007bff; margin-right: 10px;">${optionLetter}.</span>
+                    <span>${option}</span>
+                `;
+                
+                optionElement.onclick = () => {
+                    optionsContainerA.querySelectorAll('.fullscreen-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    optionElement.classList.add('selected');
+                    fullscreenAnswers[questionKey] = option;
+                };
+                
+                optionsContainerA.appendChild(optionElement);
+            });
+            
+            // Populate Type B options
+            const optionsContainerB = document.getElementById('fullscreen-options-b');
+            questionB.options.forEach((option, index) => {
+                const questionKey = `B_${questionB.id}`;
+                const isSelected = fullscreenAnswers[questionKey] === option;
+                const optionLetter = String.fromCharCode(65 + index);
+                
+                const optionElement = document.createElement('div');
+                optionElement.className = `fullscreen-option ${isSelected ? 'selected' : ''}`;
+                optionElement.innerHTML = `
+                    <span style="font-weight: bold; color: #007bff; margin-right: 10px;">${optionLetter}.</span>
+                    <span>${option}</span>
+                `;
+                
+                optionElement.onclick = () => {
+                    optionsContainerB.querySelectorAll('.fullscreen-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    optionElement.classList.add('selected');
+                    fullscreenAnswers[questionKey] = option;
+                };
+                
+                optionsContainerB.appendChild(optionElement);
+            });
+            
+            updateFullscreenNavigation();
+        }
+        
+        function updateFullscreenNavigation() {
+            let canMovePrev = false;
+            let canMoveNext = false;
+            
+            if (fullscreenCurrentType === 'both') {
+                canMovePrev = currentQuestionA > 0 || currentQuestionB > 0;
+                canMoveNext = currentQuestionA < typeAQuestions.length - 1 || currentQuestionB < typeBQuestions.length - 1;
+            } else {
+                const questions = fullscreenCurrentType === 'A' ? typeAQuestions : typeBQuestions;
+                canMovePrev = fullscreenCurrentQuestion > 0;
+                canMoveNext = fullscreenCurrentQuestion < questions.length - 1;
+            }
+            
+            document.getElementById('fullscreen-prev-btn').disabled = !canMovePrev;
+            document.getElementById('fullscreen-next-btn').disabled = !canMoveNext;
+        }
+        
+        function setFullscreenDisplayMode(mode) {
+            fullscreenCurrentType = mode;
+            
+            // Update button states
+            document.querySelectorAll('.fullscreen-display-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+            
+            // Reset current question based on mode
+            if (mode === 'A') {
+                fullscreenCurrentQuestion = currentQuestionA;
+            } else if (mode === 'B') {
+                fullscreenCurrentQuestion = currentQuestionB;
+            }
+            
+            updateFullscreenQuestion();
+        }
+
+        function fullscreenNext() {
+            if (fullscreenCurrentType === 'both') {
+                let moved = false;
+                if (currentQuestionA < typeAQuestions.length - 1) {
+                    currentQuestionA++;
+                    moved = true;
+                }
+                if (currentQuestionB < typeBQuestions.length - 1) {
+                    currentQuestionB++;
+                    moved = true;
+                }
+                if (moved) {
+                    updateFullscreenQuestion();
+                    saveSettings();
+                }
+            } else {
+                const questions = fullscreenCurrentType === 'A' ? typeAQuestions : typeBQuestions;
+                if (fullscreenCurrentQuestion < questions.length - 1) {
+                    fullscreenCurrentQuestion++;
+                    if (fullscreenCurrentType === 'A') {
+                        currentQuestionA = fullscreenCurrentQuestion;
+                    } else {
+                        currentQuestionB = fullscreenCurrentQuestion;
+                    }
+                    updateFullscreenQuestion();
+                    saveSettings();
+                }
+            }
+        }
+
+        function fullscreenPrev() {
+            if (fullscreenCurrentType === 'both') {
+                let moved = false;
+                if (currentQuestionA > 0) {
+                    currentQuestionA--;
+                    moved = true;
+                }
+                if (currentQuestionB > 0) {
+                    currentQuestionB--;
+                    moved = true;
+                }
+                if (moved) {
+                    updateFullscreenQuestion();
+                    saveSettings();
+                }
+            } else {
+                if (fullscreenCurrentQuestion > 0) {
+                    fullscreenCurrentQuestion--;
+                    if (fullscreenCurrentType === 'A') {
+                        currentQuestionA = fullscreenCurrentQuestion;
+                    } else {
+                        currentQuestionB = fullscreenCurrentQuestion;
+                    }
+                    updateFullscreenQuestion();
+                    saveSettings();
+                }
+            }
+        }
+
+
+
+        // Initialize the quiz when page loads
+        window.onload = function() {
+            loadSettings();
+            initQuiz();
+            applyFontSizeToContent();
+        };
+        
+        // Close zoom slider when clicking outside
+        document.addEventListener('click', function(event) {
+            const zoomIcon = document.querySelector('.zoom-icon');
+            const sliderContainer = document.getElementById('zoom-slider-container');
+            
+            if (!zoomIcon.contains(event.target) && !sliderContainer.contains(event.target)) {
+                if (zoomSliderVisible) {
+                    toggleZoomSlider();
+                }
+            }
+        });
+        
+        // Save settings before page unload
+        window.addEventListener('beforeunload', function() {
+            saveSettings();
+        });
+        
+        // Save settings periodically (every 10 seconds)
+        setInterval(saveSettings, 10000);
+        
+        // Mouse popup functionality
+        function showMousePopup() {
+            const popup = document.getElementById('mouse-popup');
+            const overlay = document.getElementById('mouse-popup-overlay');
+            
+            overlay.classList.add('show');
+            popup.classList.add('show');
+            
+            // Add escape key listener
+            document.addEventListener('keydown', handleMousePopupKeydown);
+        }
+        
+        function hideMousePopup() {
+            const popup = document.getElementById('mouse-popup');
+            const overlay = document.getElementById('mouse-popup-overlay');
+            
+            overlay.classList.remove('show');
+            popup.classList.remove('show');
+            
+            // Remove escape key listener
+            document.removeEventListener('keydown', handleMousePopupKeydown);
+        }
+        
+        function handleMousePopupKeydown(event) {
+            if (event.key === 'Escape') {
+                hideMousePopup();
+            }
+        }
+        
+        // Mouse popup functionality
+        function showMousePopup() {
+            const popup = document.getElementById('mouse-popup');
+            const overlay = document.getElementById('mouse-popup-overlay');
+            
+            overlay.classList.add('show');
+            popup.classList.add('show');
+            
+            // Add escape key listener
+            document.addEventListener('keydown', handleMousePopupKeydown);
+        }
+        
+        function hideMousePopup() {
+            const popup = document.getElementById('mouse-popup');
+            const overlay = document.getElementById('mouse-popup-overlay');
+            
+            overlay.classList.remove('show');
+            popup.classList.remove('show');
+            
+            // Remove escape key listener
+            document.removeEventListener('keydown', handleMousePopupKeydown);
+        }
+        
+        function handleMousePopupKeydown(event) {
+            if (event.key === 'Escape') {
+                hideMousePopup();
+            }
+        }
+        
+        // Fullscreen controls auto-hide functionality
+        function initFullscreenControlsAutoHide() {
+            fullscreenControlsVisible = true;
+            
+            // Add event listeners for user interaction
+            const fullscreenMode = document.getElementById('fullscreen-mode');
+            fullscreenMode.addEventListener('click', handleFullscreenInteraction);
+            fullscreenMode.addEventListener('touchstart', handleFullscreenInteraction);
+            fullscreenMode.addEventListener('mousemove', handleFullscreenInteraction);
+            
+            // Start the hide timer
+            resetFullscreenHideTimer();
+        }
+        
+        function cleanupFullscreenControlsAutoHide() {
+            // Clear the timer
+            if (fullscreenHideTimer) {
+                clearTimeout(fullscreenHideTimer);
+                fullscreenHideTimer = null;
+            }
+            
+            // Remove event listeners
+            const fullscreenMode = document.getElementById('fullscreen-mode');
+            if (fullscreenMode) {
+                fullscreenMode.removeEventListener('click', handleFullscreenInteraction);
+                fullscreenMode.removeEventListener('touchstart', handleFullscreenInteraction);
+                fullscreenMode.removeEventListener('mousemove', handleFullscreenInteraction);
+            }
+            
+            // Reset visibility state
+            fullscreenControlsVisible = true;
+        }
+        
+        function handleFullscreenInteraction(event) {
+            // Don't trigger for exit button clicks (let them work normally)
+            if (event.target.closest('.fullscreen-exit')) {
+                return;
+            }
+            
+            showFullscreenControls();
+        }
+        
+        function showFullscreenControls() {
+            if (!fullscreenControlsVisible) {
+                fullscreenControlsVisible = true;
+                const displayToggle = document.querySelector('.fullscreen-display-toggle');
+                const navigation = document.querySelector('.fullscreen-navigation');
+                
+                if (displayToggle) displayToggle.classList.remove('hidden-controls');
+                if (navigation) navigation.classList.remove('hidden-controls');
+            }
+            
+            resetFullscreenHideTimer();
+        }
+        
+        function hideFullscreenControls() {
+            if (fullscreenControlsVisible && isFullscreenMode) {
+                fullscreenControlsVisible = false;
+                const displayToggle = document.querySelector('.fullscreen-display-toggle');
+                const navigation = document.querySelector('.fullscreen-navigation');
+                
+                if (displayToggle) displayToggle.classList.add('hidden-controls');
+                if (navigation) navigation.classList.add('hidden-controls');
+            }
+        }
+        
+        function resetFullscreenHideTimer() {
+            // Clear existing timer
+            if (fullscreenHideTimer) {
+                clearTimeout(fullscreenHideTimer);
+            }
+            
+            // Set new timer for 3 seconds
+            fullscreenHideTimer = setTimeout(() => {
+                hideFullscreenControls();
+            }, 500);
+        }
+    </script>
+</body>
+</html>

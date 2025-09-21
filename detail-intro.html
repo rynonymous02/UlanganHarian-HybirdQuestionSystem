@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motivasi & Semangat Belajar - Kuis Mawas Diri untuk Hari Kiamat</title>
+    <style>
+        /* Poppins Font Face Declarations */
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+            font-weight: 600;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'Poppins';
+            src: url('fonts/Poppins-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B5FBF 0%, #5C6BC0 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 25px;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            height: 80px;
+            width: auto;
+        }
+
+        .header h1 {
+            color: #e74c3c;
+            font-size: 2.3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .quote-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            font-size: 8em;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .quote-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .quote-section p {
+            font-size: 1.1em;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+
+        .section h3 {
+            color: #e74c3c;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        .section p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.05em;
+        }
+
+        .motivation-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .motivation-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid #27ae60;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .motivation-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .motivation-card .icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+        }
+
+        .motivation-card h3 {
+            color: #27ae60;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .motivation-card p {
+            text-align: center;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #ff4757 0%, #ff3838 100%);
+            color: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            border: 3px solid #ff6b7a;
+            position: relative;
+        }
+
+        .warning-box::before {
+            content: '⚠️';
+            font-size: 4em;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            opacity: 0.3;
+        }
+
+        .warning-box h3 {
+            font-size: 1.7em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .warning-box p {
+            font-size: 1.1em;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            margin-bottom: 0;
+        }
+
+        .principle-list {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #8e44ad;
+        }
+
+        .principle-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .principle-number {
+            background: #8e44ad;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+
+        .principle-content {
+            flex: 1;
+        }
+
+        .principle-content strong {
+            color: #8e44ad;
+            font-size: 1.1em;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .success-message::before {
+            content: '🌟';
+            font-size: 3em;
+            position: absolute;
+            top: -5px;
+            left: 20px;
+            opacity: 0.4;
+        }
+
+        .success-message h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(149, 165, 166, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.9em;
+            }
+            
+            .motivation-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .quote-section h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="images/logo-uh.png" alt="Logo Ulangan Harian">
+            </div>
+            <h1>Motivasi & Semangat Belajar</h1>
+            <p class="subtitle">"Kejujuran adalah fondasi karakter yang kuat"</p>
+        </div>
+
+        <div class="quote-section">
+            <h2>🎯 Visi Pembelajaran Berintegritas</h2>
+            <p>"Jika kamu benci koruptor, maka bencilah juga perilaku curang sekecil apapun. Karena korupsi besar dimulai dari bibit kecurangan kecil, termasuk menyontek saat ujian."</p>
+        </div>
+
+        <div class="section">
+            <h2>💪 Semangat Belajar dengan Integritas</h2>
+            <p>
+                Selamat datang di ujian yang akan mengukur tidak hanya pengetahuanmu, tetapi juga integritasmu sebagai calon pemimpin masa depan. 
+                Ingatlah bahwa setiap pilihan yang kamu buat hari ini akan membentuk karaktermu di masa depan.
+            </p>
+            
+            <div class="motivation-cards">
+                <div class="motivation-card">
+                    <span class="icon">🧠</span>
+                    <h3>Kekuatan Pikiran</h3>
+                    <p>Percayalah pada kemampuanmu sendiri. Setiap usaha belajar yang kamu lakukan telah mempersiapkanmu untuk menghadapi ujian ini dengan percaya diri.</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <span class="icon">⚖️</span>
+                    <h3>Keadilan Sejati</h3>
+                    <p>Dengan mengerjakan ujian secara jujur, kamu tidak hanya adil pada dirimu sendiri, tetapi juga pada teman-temanmu yang juga berusaha keras.</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <span class="icon">🌟</span>
+                    <h3>Karakter Mulia</h3>
+                    <p>Nilai tertinggi bukanlah angka di kertas, melainkan integritas yang kamu bangun melalui kejujuran dalam setiap tindakan.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h3>⚠️ Refleksi Mendalam</h3>
+            <p>
+                Korupsi yang merusak bangsa dimulai dari kebiasaan curang yang dianggap sepele. 
+                Jika hari ini kamu curang dalam ujian, esok hari kamu akan mudah curang dalam amanah yang lebih besar. 
+                <strong>TOLAK perilaku curang dari sekarang!</strong>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Prinsip Anti-Kecurangan</h2>
+            <div class="principle-list">
+                <div class="principle-item">
+                    <div class="principle-number">1</div>
+                    <div class="principle-content">
+                        <strong>Hargai Usahamu Sendiri:</strong> Setiap jam belajar yang kamu lakukan adalah investasi untuk masa depanmu. Jangan sia-siakan dengan cara yang tidak jujur.
+                    </div>
+                </div>
+                
+                <div class="principle-item">
+                    <div class="principle-number">2</div>
+                    <div class="principle-content">
+                        <strong>Respek Terhadap Teman:</strong> Menyontek adalah bentuk ketidakadilan terhadap teman yang sudah belajar keras. Hormati usaha mereka dengan tidak curang.
+                    </div>
+                </div>
+                
+                <div class="principle-item">
+                    <div class="principle-number">3</div>
+                    <div class="principle-content">
+                        <strong>Bangun Karakter Kuat:</strong> Setiap pilihan jujur yang kamu buat hari ini adalah batu bata untuk membangun karakter yang kuat di masa depan.
+                    </div>
+                </div>
+                
+                <div class="principle-item">
+                    <div class="principle-number">4</div>
+                    <div class="principle-content">
+                        <strong>Cegah Korupsi Masa Depan:</strong> Dengan menolak curang hari ini, kamu sedang memutus rantai korupsi yang bisa terjadi di masa depan.
+                    </div>
+                </div>
+                
+                <div class="principle-item">
+                    <div class="principle-number">5</div>
+                    <div class="principle-content">
+                        <strong>Keberkahan dalam Ilmu:</strong> Ilmu yang diperoleh dengan cara jujur akan membawa berkah dan manfaat yang nyata dalam hidupmu.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔥 Doktrin Anti-Korupsi</h2>
+            <h3>Dari Menyontek ke Korupsi: Rantai yang Harus Diputus</h3>
+            <p>
+                <strong>Tahukah kamu?</strong> Penelitian menunjukkan bahwa orang yang terbiasa curang dalam ujian memiliki kecenderungan 
+                lebih tinggi untuk melakukan tindakan koruptif di kemudian hari. Mengapa? Karena keduanya berasal dari akar yang sama: 
+                <em>ketidakjujuran dan pengabaian terhadap aturan.</em>
+            </p>
+            
+            <p>
+                Setiap kali seseorang menyontek, dia sedang melatih otaknya untuk:
+            </p>
+            <ul style="margin-left: 30px; margin-bottom: 20px;">
+                <li>✗ Mengabaikan aturan yang ada</li>
+                <li>✗ Mencari jalan pintas yang tidak fair</li>
+                <li>✗ Mementingkan hasil daripada proses</li>
+                <li>✗ Merasa tidak bersalah atas tindakan curang</li>
+            </ul>
+            
+            <p>
+                <strong>Inilah mengapa sangat penting untuk membangun karakter anti-curang sejak dini!</strong> 
+                Mulai dari hal terkecil seperti ujian sekolah, kita sedang membentuk masa depan bangsa yang bersih dari korupsi.
+            </p>
+        </div>
+
+        <div class="success-message">
+            <h3>🌟 Komitmen Integritas</h3>
+            <p>
+                "Saya berkomitmen untuk mengerjakan ujian ini dengan jujur, sebagai langkah awal membangun Indonesia yang bebas korupsi. 
+                Saya akan menghormati diri saya, teman-teman saya, dan masa depan bangsa dengan tidak curang."
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Tips Sukses Ujian Jujur</h2>
+            <div class="motivation-cards">
+                <div class="motivation-card">
+                    <span class="icon">🧘</span>
+                    <h3>Tenang & Fokus</h3>
+                    <p>Tarik napas dalam, berdoa, dan yakinlah bahwa kamu sudah siap menghadapi ujian ini dengan kemampuanmu sendiri.</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <span class="icon">⏰</span>
+                    <h3>Kelola Waktu</h3>
+                    <p>Baca semua soal dulu, kerjakan yang mudah dahulu, kemudian fokus pada soal yang lebih menantang.</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <span class="icon">🤲</span>
+                    <h3>Berdoa & Tawakal</h3>
+                    <p>Serahkan hasil akhir kepada Allah setelah berusaha maksimal dengan cara yang jujur dan halal.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <a href="index.html" class="btn btn-success">
+                🚀 Mulai Ujian Sekarang
+            </a>
+            <a href="detail-versi.html" class="btn btn-primary">
+                📋 Lihat Panduan
+            </a>
+            <button onclick="window.print()" class="btn btn-secondary">
+                🖨️ Cetak Motivasi
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Auto-close functionality if opened in popup
+        if (window.opener) {
+            // Add close button for popup mode
+            const controls = document.querySelector('.controls');
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'btn btn-secondary';
+            closeBtn.innerHTML = '✕ Tutup';
+            closeBtn.onclick = function() {
+                window.close();
+            };
+            controls.appendChild(closeBtn);
+        }
+
+        // Add some interactive encouragement
+        document.addEventListener('DOMContentLoaded', function() {
+            const motivationCards = document.querySelectorAll('.motivation-card');
+            motivationCards.forEach((card, index) => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
